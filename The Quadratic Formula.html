@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Quadratic Formula | Algebra</title>
+<meta name="claude:search" content="A reference page for the quadratic formula, x equals negative b plus or minus the square root of b squared minus 4ac, over 2a. It shows the equation in MathML (stacked on phones) and a parabola diagram with its two roots, vertex, axis of symmetry and the discriminant cases. Also known as solving a quadratic equation or finding the roots of a parabola.">
+<script>window.MathJax = { loader: { load: ['input/mml', 'output/svg'] } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/mml-svg.js"></script>
+<style>
+:root {
+  --ink:#24313f; --muted:#62707e; --accent:#b9cee2; --accent-dark:#2f5578;
+  --accent-soft:#eef3f8; --line:#d9e3ec; --page:#f5f8fb; --white:#fff;
+  --eq-bg:#f9fbfd; --glass:#a9bccd;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:#ece6f1; --muted:#a79cb3; --accent:#cf8be0; --accent-dark:#e3b5ef;
+    --accent-soft:#2c2036; --line:#3a2d47; --page:#17111d; --white:#211828;
+    --eq-bg:#1b1422; --glass:#6d5b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink:#ece6f1; --muted:#a79cb3; --accent:#cf8be0; --accent-dark:#e3b5ef;
+  --accent-soft:#2c2036; --line:#3a2d47; --page:#17111d; --white:#211828;
+  --eq-bg:#1b1422; --glass:#6d5b7a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin:0; padding:36px 18px; color:var(--ink); background:var(--page);
+  font-family: Georgia, "Times New Roman", serif; line-height:1.6; }
+.page { width:min(920px,100%); margin:0 auto; }
+.eyebrow { margin:0 0 8px; color:var(--accent-dark); font:700 .85rem Arial, Helvetica, sans-serif; }
+h1 { margin:0; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.2; }
+.intro { max-width:720px; margin:13px 0 25px; color:var(--muted); }
+.panel { padding:clamp(20px,4vw,36px); border:1px solid var(--line); border-radius:16px; background:var(--white); }
+h2 { margin:0 0 18px; font-size:1.2rem; }
+.equation-area { display:flex; min-height:130px; align-items:center; justify-content:center;
+  padding:22px 12px; border:1px solid var(--line); border-radius:12px; background:var(--eq-bg); overflow-x:auto; }
+.desktop-equation { max-width:100%; }
+.mobile-equation { display:none; width:100%; }
+math { color:var(--ink); font-size:clamp(1.2rem,2.6vw,1.6rem); }
+.equation-note, .svg-caption { margin:13px 0 0; color:var(--muted); font-size:.9rem; text-align:center; }
+.illustration { margin-top:30px; }
+.svg-frame { padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--eq-bg); }
+.svg-frame svg { display:block; width:100%; height:auto; }
+.axis { stroke:var(--glass); stroke-width:2.5; stroke-linecap:round; }
+.curve { fill:none; stroke:var(--accent-dark); stroke-width:4; stroke-linecap:round; }
+.region { fill:var(--accent); opacity:.55; }
+.dash { stroke:var(--muted); stroke-width:1.8; stroke-dasharray:6 5; }
+.dot { fill:var(--accent-dark); }
+.label { font:600 17px Arial, sans-serif; fill:var(--ink); }
+.small { font:14px Arial, sans-serif; fill:var(--muted); }
+.theme-toggle { display:block; margin:0 0 14px auto; padding:7px 14px; border:1px solid var(--line);
+  border-radius:999px; background:var(--white); color:var(--ink); font:600 .85rem Arial, Helvetica, sans-serif; cursor:pointer; }
+.theme-toggle:hover { background:var(--accent-soft); }
+.theme-toggle:focus-visible { outline:2px solid var(--accent-dark); outline-offset:2px; }
+.variables { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; margin-top:28px; }
+.variable { padding:13px 15px; border-left:3px solid var(--accent); border-radius:5px; background:var(--accent-soft); }
+.variable strong { display:block; margin-bottom:2px; color:var(--accent-dark); }
+.variable span { color:var(--muted); font-size:.95rem; }
+footer { margin-top:22px; color:var(--muted); font-size:.85rem; text-align:center; }
+@media (max-width:620px) {
+  body { padding:24px 12px; }
+  .panel { padding:19px 15px; border-radius:12px; }
+  .equation-area { justify-content:flex-start; padding:18px 12px; }
+  .desktop-equation { display:none; }
+  .mobile-equation { display:block; }
+  math { font-size:clamp(1.25rem,5.6vw,1.6rem); }
+  .variables { grid-template-columns:1fr; gap:9px; }
+  .svg-frame { padding:5px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <button class="theme-toggle" id="theme-toggle" type="button">Switch to dark mode</button>
+    <p class="eyebrow">Algebra: polynomial equations</p>
+    <h1>The Quadratic Formula</h1>
+    <p class="intro">
+      Any equation of the form ax² + bx + c = 0 can be solved with one formula. It gives the
+      values of x where the parabola y = ax² + bx + c crosses the x-axis, called the roots.
+    </p>
+  </header>
+
+  <section class="panel" aria-labelledby="equation-title">
+    <h2 id="equation-title">The formula</h2>
+
+    <div class="equation-area">
+      <!-- Desktop: one line -->
+      <div class="desktop-equation">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+          <mrow>
+            <mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn>
+            <mo>⟹</mo>
+            <mi>x</mi><mo>=</mo>
+            <mfrac>
+              <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+              <mrow><mn>2</mn><mi>a</mi></mrow>
+            </mfrac>
+          </mrow>
+        </math>
+      </div>
+
+      <!-- Mobile: stacked rows -->
+      <div class="mobile-equation">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+          <mtable columnalign="left" rowspacing="0.6em">
+            <mtr><mtd><mrow>
+              <mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn>
+            </mrow></mtd></mtr>
+            <mtr><mtd><mrow><mo>⟹</mo></mrow></mtd></mtr>
+            <mtr><mtd><mrow>
+              <mi>x</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+                <mrow><mn>2</mn><mi>a</mi></mrow>
+              </mfrac>
+            </mrow></mtd></mtr>
+          </mtable>
+        </math>
+      </div>
+    </div>
+    <p class="equation-note">On narrow screens the equation breaks into rows: the problem first, then the solution.</p>
+
+    <div class="illustration">
+      <h2>Roots on the parabola</h2>
+      <div class="svg-frame">
+        <svg viewBox="0 0 780 340" role="img" aria-labelledby="q-title q-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="q-title">Parabola with two roots</title>
+          <desc id="q-desc">An upward-opening parabola crosses the x-axis at two points labeled x1 and x2. A dashed vertical line through the vertex marks the axis of symmetry, x equals negative b over 2a. A list on the right explains the three discriminant cases.</desc>
+
+          <!-- Axes -->
+          <line x1="150" y1="200" x2="590" y2="200" class="axis"/>
+          <line x1="330" y1="34" x2="330" y2="320" class="axis"/>
+          <text x="596" y="190" class="label">x</text>
+          <text x="342" y="44" class="label">y</text>
+
+          <!-- Region below axis between roots, then curve -->
+          <path d="M280 200 Q380 376 480 200 Z" class="region"/>
+          <path d="M230 90 Q380 486 530 90" class="curve"/>
+
+          <!-- Axis of symmetry -->
+          <line x1="380" y1="64" x2="380" y2="312" class="dash"/>
+          <text x="380" y="52" text-anchor="middle" class="label">x = −b / 2a</text>
+
+          <!-- Points -->
+          <circle cx="280" cy="200" r="6" class="dot"/>
+          <circle cx="480" cy="200" r="6" class="dot"/>
+          <circle cx="380" cy="288" r="6" class="dot"/>
+          <text x="268" y="224" text-anchor="end" class="label">x₁</text>
+          <text x="492" y="224" class="label">x₂</text>
+          <text x="394" y="304" class="small">vertex</text>
+          <text x="140" y="110" class="small">opens upward when a &gt; 0</text>
+
+          <!-- Discriminant cases -->
+          <text x="620" y="100" class="label">D = b² − 4ac</text>
+          <text x="620" y="140" class="label">D &gt; 0</text>
+          <text x="620" y="160" class="small">two real roots</text>
+          <text x="620" y="196" class="label">D = 0</text>
+          <text x="620" y="216" class="small">one repeated root</text>
+          <text x="620" y="252" class="label">D &lt; 0</text>
+          <text x="620" y="272" class="small">no real roots</text>
+        </svg>
+      </div>
+      <p class="svg-caption">
+        The two solutions sit the same distance on either side of the axis of symmetry. The
+        discriminant D tells you how many times the parabola meets the x-axis.
+      </p>
+    </div>
+
+    <div class="variables" aria-label="Terms in the formula">
+      <div class="variable"><strong>a: quadratic coefficient</strong><span>Sets the opening direction and width. It cannot be zero.</span></div>
+      <div class="variable"><strong>b: linear coefficient</strong><span>Shifts the vertex sideways; the axis of symmetry is x = −b / 2a.</span></div>
+      <div class="variable"><strong>c: constant term</strong><span>The height where the parabola crosses the y-axis.</span></div>
+      <div class="variable"><strong>D: discriminant, b² − 4ac</strong><span>The sign of D decides whether the roots are real.</span></div>
+    </div>
+  </section>
+
+  <footer>MathML gives the equation its structure, and MathJax renders it consistently across browsers.</footer>
+</main>
+<script>
+(function () {
+  var r = document.documentElement, b = document.getElementById('theme-toggle');
+  var m = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (m.matches ? 'dark' : 'light'); }
+  function paint() { b.textContent = cur() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; }
+  try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') r.setAttribute('data-theme', s); } catch (e) {}
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
